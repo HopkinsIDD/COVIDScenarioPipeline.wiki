@@ -19,18 +19,23 @@ if (!from_python) {         # or whatever values you use to test.
 **The code is run from the root folder of the repository.**
 
 ## Modules
-### Mobility
+(and status if the current `R` implementation respect the specification.
+
+### Mobility (WIP)
 * From R: dataframe named `mobility` with columns: `from, to, amount`. Relationships not specified will be set to zero. You can set different value for A -> B and B -> A (if you only specified A -> B, we'll assume B -> A = 0). 
 * From file: matrix to be imported with numpy as it is. Dimension: `(nnodes, nnnodes)` (may have a third dimension if time varying). First index is from, second is to, diagonal is zero (`mobility[ori, dest]`)
 * From python: numpy matrix as file.
 
-### Population
+### Population (DONE)
  * From file: geodata.csv : specification of the spatial nodes, with at least column for the zero based index, the geoid or name, the population.
 
-### Importation
+### Importation (TODO)
 
-### NPI
+* From R: dataframe named `importation` with column `date, to, amount` where **date is a string**, `to` contains a geoid and amount contains an integer.
 
-### Transmission parameters
+### NPI (DONE)
+
+
+### Transmission parameters (TODO)
 
 
