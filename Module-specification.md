@@ -2,7 +2,7 @@
 (still writing, more too come..)
 
 ## R interface basics
-The python code will call you're R scripts, setting some variable in the environment:
+The python code will call your R scripts, setting some variable in the environment:
 * `from_python`: truthy boolean, test for this to know if your code is run automatically.
 * `ti_str, tf_str` model start and end as a string
 *  `foldername` the folder that contains everything related to the setup. You'll have to load `geodata.csv` from there. It include the `/` at the end.
@@ -38,6 +38,13 @@ A setup has a `name`, and this `name` is a also folder that contains file `geoda
 * From R: dataframe named `importation` with column `date, to, amount` where **date is a string**, `to` contains a geoid and amount contains an integer.
 
 ### NPI (DONE)
+Different R scripts define the Nonpharmaceutical Intervention (NPI) to apply in the simulation. Based on the following system arguments, an R script will be called that generates the appropriate intervention. Currently, the start and end dates for an NPI needs to be edited in the scripts.
+* NoNPI: No intervention, R reduction is 0
+* SC: School closure, counties randomly assigned an R reduction ranging from 0.16-0.3 (from Jackson paper on Washington school closure in snow storm) (1)
+* BI1918: Bootsma 1918 Influenza social distancing, counties randomly assigned an R reduction value from the values reported by Bootsma for different cities implementing different kinds of NPIs (2)
+* KC: Bootsma 1918 Influenza social distancing, randomly assigned an R reduction value ranging from 0.44-0.65 (the most intense social distancing R reduction values from Milwaukee) (2)
+* Wuhan: Counties randomly assigned an R reduction based on values reported in Wuhan before and after travel ban during COVID-19 outbreak {citation}
+
 
 
 ### Transmission parameters (TODO)
