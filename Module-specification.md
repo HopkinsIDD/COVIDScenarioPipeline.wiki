@@ -5,7 +5,7 @@
 The python code will call you're R scripts, setting some variable in the environment:
 * `from_python`: truthy boolean, test for this to know if your code is run automatically.
 * `ti_str, tf_str` model start and end as a string
-*  `foldername` the folder that contains everything related to the setup. You'll have to load `geodata.csv` from there. Include the `/` at the end.
+*  `foldername` the folder that contains everything related to the setup. You'll have to load `geodata.csv` from there. It include the `/` at the end.
 
 ```R
 if (!from_python) {         # or whatever values you use to test.
