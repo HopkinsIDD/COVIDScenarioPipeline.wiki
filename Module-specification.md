@@ -17,7 +17,7 @@ if (!from_python) {         # or whatever values you use to test.
 **The code is run from the root folder of the repository.**
 
 ### Mobility
-* From R: dataframe with columns: `from, to, amount`. Relationships not specified will be set to zero. You can set different value for A -> B and B -> A (if you only specified A -> B, we'll assume B -> A = 0). 
+* From R: dataframe named `mobility` with columns: `from, to, amount`. Relationships not specified will be set to zero. You can set different value for A -> B and B -> A (if you only specified A -> B, we'll assume B -> A = 0). 
 * From file: matrix to be imported with numpy as it is. 
 
 
