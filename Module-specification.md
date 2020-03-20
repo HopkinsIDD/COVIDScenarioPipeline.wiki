@@ -43,7 +43,7 @@ Different R scripts define the Nonpharmaceutical Intervention (NPI) to apply in 
 * SC: School closure, counties randomly assigned an R reduction ranging from 0.16-0.3 (Jackson, M. et al., medRxiv, 2020)
 * BI1918: Bootsma 1918 Influenza social distancing, counties randomly assigned an R reduction value from the values reported by Bootsma for different cities implementing different kinds of NPIs (Bootsma & Ferguson, PNAS, 2007)
 * KC: Bootsma 1918 Influenza social distancing, randomly assigned an R reduction value ranging from 0.44-0.65 (the most intense social distancing R reduction values from Milwaukee) (Bootsma & Ferguson, PNAS, 2007)
-* Wuhan: Counties randomly assigned an R reduction based on values reported in Wuhan before and after travel ban during COVID-19 outbreak (Zhang, B., Zhou, H., & Zhou F. medRxiv, 2020; Mizumoto, R., Kagaya, K., & Chowell, G., medRxiv, 2020)
+* Wuhan: Counties randomly assigned an R reduction based on values reported in Wuhan before and after travel ban during COVID-19 outbreak (R reduction of 0.81-0.88) (Zhang, B., Zhou, H., & Zhou F. medRxiv, 2020; Mizumoto, R., Kagaya, K., & Chowell, G., medRxiv, 2020)
 
 
 
