@@ -40,7 +40,7 @@ A setup has a `name`, and this `name` is a also folder that contains file `geoda
 ### NPI (DONE)
 Different R scripts define the Nonpharmaceutical Intervention (NPI) to apply in the simulation. Based on the following system arguments, an R script will be called that generates the appropriate intervention. Currently, the start and end dates for an NPI needs to be edited in the scripts.
 * NoNPI: No intervention, R reduction is 0
-* SC: School closure, counties randomly assigned an R reduction ranging from 0.16-0.3 (from Jackson paper on Washington school closure in snow storm) (Jackson, M. et al., medRxiv, 2020)
+* SC: School closure, counties randomly assigned an R reduction ranging from 0.16-0.3 (Jackson, M. et al., medRxiv, 2020)
 * BI1918: Bootsma 1918 Influenza social distancing, counties randomly assigned an R reduction value from the values reported by Bootsma for different cities implementing different kinds of NPIs (Bootsma & Ferguson, PNAS, 2007)
 * KC: Bootsma 1918 Influenza social distancing, randomly assigned an R reduction value ranging from 0.44-0.65 (the most intense social distancing R reduction values from Milwaukee) (Bootsma & Ferguson, PNAS, 2007)
 * Wuhan: Counties randomly assigned an R reduction based on values reported in Wuhan before and after travel ban during COVID-19 outbreak (Zhang, B., Zhou, H., & Zhou F. medRxiv, 2020; Mizumoto, R., Kagaya, K., & Chowell, G., medRxiv, 2020)
