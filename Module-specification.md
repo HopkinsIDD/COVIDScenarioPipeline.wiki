@@ -1,5 +1,7 @@
 
-### R interface
+(still writing, more too come..)
+
+## R interface basics
 The python code will call you're R scripts, setting some variable in the environment:
 * `from_python`: truthy boolean, test for this to know if your code is run automatically.
 * `ti_str, tf_str` model start and end as a string
@@ -16,8 +18,19 @@ if (!from_python) {         # or whatever values you use to test.
 
 **The code is run from the root folder of the repository.**
 
+## Modules
 ### Mobility
 * From R: dataframe named `mobility` with columns: `from, to, amount`. Relationships not specified will be set to zero. You can set different value for A -> B and B -> A (if you only specified A -> B, we'll assume B -> A = 0). 
-* From file: matrix to be imported with numpy as it is. 
+* From file: matrix to be imported with numpy as it is. Dimension: `(nnodes, nnnodes)` (may have a third dimension if time varying). First index is from, second is to, diagonal is zero (`mobility[ori, dest]`)
+* From python: numpy matrix as file.
+
+### Population
+ * From file: geodata.csv : specification of the spatial nodes, with at least column for the zero based index, the geoid or name, the population.
+
+### Importation
+
+### NPI
+
+### Transmission parameters
 
 
