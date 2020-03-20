@@ -18,6 +18,10 @@ if (!from_python) {         # or whatever values you use to test.
 
 **The code is run from the root folder of the repository.**
 
+## Setup
+
+A setup has a `name`, and this `name` is a also folder that contains file `geodata.csv` (see below).
+
 ## Modules
 (and status if the current `R` implementation respect the specification)
 
