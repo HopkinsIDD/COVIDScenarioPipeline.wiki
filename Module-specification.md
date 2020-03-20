@@ -19,7 +19,7 @@ if (!from_python) {         # or whatever values you use to test.
 **The code is run from the root folder of the repository.**
 
 ## Modules
-(and status if the current `R` implementation respect the specification.
+(and status if the current `R` implementation respect the specification)
 
 ### Mobility (WIP)
 * From R: dataframe named `mobility` with columns: `from, to, amount`. Relationships not specified will be set to zero. You can set different value for A -> B and B -> A (if you only specified A -> B, we'll assume B -> A = 0). 
