@@ -1,6 +1,6 @@
 Go to page specification for other instructions >>>
 
-# Basic guidelines for working with submodules in git
+# Guidelines for working with submodules in git
 
 Some key concepts:
 
