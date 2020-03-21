@@ -130,7 +130,7 @@ To avoid potential issues, make sure to commit and push all changes on a branch 
 
 ## Setting up custom git commands for dealing with submodules
 
-Following these steps will create custom commands that you can use to clone, pull, and push repositories without worrying about submodules. However, remember that **`clone` and `pull` may create changes that need to be committed** -- don't forget to commit these changes (typically with `git commit -m update submodule version to most recent commit'`) after running!
+Following these steps will create custom commands that you can use to clone, pull, and push repositories without worrying about submodules. However, remember that **`clone` and `pull` may create changes that need to be committed** -- don't forget to commit these changes (typically with `git commit -m 'update submodule version to most recent commit'`) after running!
 
 #### Linux or Mac OSX
 
