@@ -14,6 +14,7 @@ Navigate to the correct repository directory.
 
 PUSH
 Navigate to the correct repository directory.
+`git checkout branchname`
 `git add newfile`
 `git commit`
 `git push`
@@ -21,4 +22,5 @@ Navigate to the correct repository directory.
 PULL
 Navigate to the correct repository directory.
 Make sure you are up to date (add new files and commit them)
+`git checkout branchname`
 `git pull`
