@@ -1,6 +1,6 @@
-# Instructions for logging onto AWS
+## Instructions for logging onto AWS
 
-## Windows Users
+### Windows Users
 * Open the Remote Desktop Connection program
 * Enter one of two IP addresses: 13.57.202.4 or 18.144.164.57
 * Enter User name "Administrator"
