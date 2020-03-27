@@ -1,1 +1,0 @@
-Holding for new home page
