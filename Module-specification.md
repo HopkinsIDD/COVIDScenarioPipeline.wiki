@@ -38,13 +38,15 @@ A setup has a `name`, and this `name` is a also folder that contains file `geoda
 * From R: dataframe named `importation` with column `date, to, amount` where **date is a string**, `to` contains a geoid and amount contains an integer.
 
 ### NPI (DONE)
-Different R scripts define the Nonpharmaceutical Intervention (NPI) to apply in the simulation. Based on the following system arguments, an R script will be called that generates the appropriate intervention. Currently, the start and end dates for an NPI needs to be edited in the scripts.
-* NoNPI: No intervention, R reduction is 0
-* SC: School closure, counties randomly assigned an R reduction ranging from 0.16-0.3 (Jackson, M. et al., medRxiv, 2020)
-* BI1918: Bootsma 1918 Influenza social distancing, counties randomly assigned an R reduction value from the values reported by Bootsma for different cities implementing different kinds of NPIs (Bootsma & Ferguson, PNAS, 2007)
-* KC: Bootsma 1918 Influenza social distancing, randomly assigned an R reduction value ranging from 0.44-0.65 (the most intense social distancing R reduction values from Milwaukee) (Bootsma & Ferguson, PNAS, 2007)
-* Wuhan: Counties randomly assigned an R reduction based on values reported in Wuhan before and after travel ban during COVID-19 outbreak (R reduction of 0.81-0.88) (Zhang, B., Zhou, H., & Zhou F. medRxiv, 2020; Mizumoto, R., Kagaya, K., & Chowell, G., medRxiv, 2020)
-
+Different R scripts define the Nonpharmaceutical Intervention (NPI) to apply in the simulation. Based on the following system arguments, an R script will be called that generates the appropriate intervention. The start and end dates for each NPI needs to be specified (YYYY-MM-DD).
+* None: No intervention, R0 reduction is 0
+* SchoolClosure: School closure, counties randomly assigned an R0 reduction ranging from 16-30% (Jackson, M. et al., medRxiv, 2020)
+* Influenza1918: Influenza social distancing as observed in 1918 Influenza. Counties are randomly assigned an R reduction value ranging from 44-65% (the most intense social distancing R0 reduction values from Milwaukee) (Bootsma & Ferguson, PNAS, 2007)
+* Wuhan: Counties randomly assigned an R0 reduction based on values reported in Wuhan before and after travel ban during COVID-19 outbreak (R0 reduction of 81-88%) (Zhang, B., Zhou, H., & Zhou F. medRxiv, 2020; Mizumoto, R., Kagaya, K., & Chowell, G., medRxiv, 2020)
+* TestIsolate: This intervention represents rapid testing and isolation of cases, similar to what was done in Wuhan at the beginning of the outbreak. It reduces R0 by 45-96%.
+* Mild: This intervention has two sequential interventions: School closures, followed by a period of Wuhan-style lockdown followed by nothing.
+* Mid: This intervention has three sequential interventions: School closures, followed by a period of Wuhan-style lockdown, followed by social distancing practices used during the 1918 Influenza pandemic
+* Severe: This intervention has three sequential interventions: School closures, followed by a Wuhan-style lockdown, followed by rapid testing and isolation.
 
 
 ### Transmission parameters (TODO)
