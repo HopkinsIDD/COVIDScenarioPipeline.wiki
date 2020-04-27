@@ -1,3 +1,4 @@
+# THIS IS DEPRECATED. GO TO HopkinsIDD/COVID19_Minimal
 
 (still writing, more too come..)
 
