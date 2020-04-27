@@ -1,6 +1,6 @@
-# THIS IS DEPRECATED. GO TO HopkinsIDD/COVID19_Minimal
+### THIS IS DEPRECATED. GO TO HopkinsIDD/COVID19_Minimal
 
-(still writing, more too come..)
+
 
 ## R interface basics
 The python code will call your R scripts, setting some variable in the environment:
