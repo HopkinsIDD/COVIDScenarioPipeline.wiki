@@ -81,20 +81,30 @@ host github.com
 
 This way, the `git clone`, `git pull`, etc. operations that you run on the staging server will use your SSH key without constantly prompting
 you to login. You should now be able to clone a COVID19 data repository into your home directory on the staging server to do work against.
-For this example, I'm going to use the `COVID19_Minimal` repo as my example, so I would run `git clone git@github.com:HopkinsIDD/COVID19_Minimal.git`
-to get it onto the staging server. By convention, I usually do runs (for both Planning and Inference jobs) with the `COVIDScenarioPipeline` repository
-nested inside of the data repository, so I would then do `cd COVID19_Minimal; git clone git@github.com:HopkinsIDD/COVIDScenarioPipeline.git` to
-clone the modeling code itself into a child directory of the data repository.
+For this example, I'm going to use the `COVID19_Minimal` repo as my example, so I would run:
+
+```
+git clone git@github.com:HopkinsIDD/COVID19_Minimal.git
+```
+
+to get it onto the staging server. By convention, I usually do runs (for both Planning and Inference jobs) with the `COVIDScenarioPipeline` repository nested inside of the data repository, so I would then do:
+
+```
+cd COVID19_Minimal
+git clone git@github.com:HopkinsIDD/COVIDScenarioPipeline.git
+```
+
+to clone the modeling code itself into a child directory of the data repository.
 
 ## Getting and Launching the Docker Container
 
 The previous section is only for getting a minimal set of dependencies setup on your staging server. To do an actual run, you will
 need to download the Docker container that contains the more extensive set of dependencies we need for running the code in the
-`COVIDScenarioPipeline` repository. To get the development container on your staging server, please run
-`sudo docker pull hopkinsidd/covidscenariopipeline:latest-dev`. (There are multiple versions of the container published on DockerHub,
-but `latest-dev` contains the latest-and-greatest dependencies and can support both Inference and Planning jobs.)
+`COVIDScenarioPipeline` repository. To get the development container on your staging server, please run:
 
-In order to launch the container and run a job, we need to make our local `COVID19_Minimal` directory visible to the container's runtime.
+```sudo docker pull hopkinsidd/covidscenariopipeline:latest-dev```
+
+There are multiple versions of the container published on DockerHub, but `latest-dev` contains the latest-and-greatest dependencies and can support both Inference and Planning jobs. In order to launch the container and run a job, we need to make our local `COVID19_Minimal` directory visible to the container's runtime.
 For Inference jobs, we do this by running:
 
 ```sudo docker run -v /home/ec2-user/COVID19_Minimal:/home/app/src -v /home/ec2-user/.ssh:/home/app/.ssh -it hopkinsidd/covidscenariopipeline:latest-dev```
@@ -104,13 +114,18 @@ filesystem. Here, we are mapping the `/home/ec2-user/COVID19_Minimal` directory 
 the `/home/app/src` directory in the container (by convention, we run commands inside of the container as a user named `app`.) We also map our
 `.ssh` directory from the host filesystem into the container so that we can interact with Github if need be using our SSH keys. Once the
 container is launched, we can `cd src; ls -ltr` to look around and ensure that our directory mapping was successful and we see the data and
-code files that we are expecting to run with. (One more handy tip: once you're inside of the container, running `export TERM=linux` will give
-you a better shell experience inside of the container.)
+code files that we are expecting to run with. (One more handy tip: once you're inside of the container, running `export TERM=linux` will give you a better shell experience inside of the container.)
 
 Once you are in the `src` directory, there are two final steps required to install the R packages and Python modules contained within the
 `COVIDScenarioPipeline` repository. Assuming that you created a `COVIDScenarioPipeline` directory within the data repo in the previous step,
-you should be able to run `Rscript COVIDScenarioPipeline/local_install.R` to install the local R packages and then
-`(cd COVIDScenarioPipeline/; python setup.py build install)` to install the Python modules.
+you should be able to run:
+
+```
+Rscript COVIDScenarioPipeline/local_install.R
+(cd COVIDScenarioPipeline/; python setup.py build install)
+```
+
+to install the local R packages and then install the Python modules.
 
 ## Running Inference Jobs
 
@@ -149,14 +164,24 @@ API by running `aws configure` at the command line, which will prompt you to ent
 for `jh-covid` runs. (You can leave the `Default format` entry blank by simply hitting Enter.) *IMPORTANT REMINDER:* (Do not give anyone your
 access key and secret. If you lose it, deactivate it on the AWS console and create a new one. Keeep it safe.)
 
-The simplest way to launch an inference job is to simply run `./COVIDScenarioPipeline/batch/inference_job.py -c config.yml`. This will use the contents
-of the config file to determine how many slots to run, how many simulations to run for each slot, and how to break those simulations up into _blocks_ of
-batch jobs that run sequentially. If you need to override any of those settings at the command line, you can run `./COVIDScenarioPipeline/batch/inference_job.py --help`
+The simplest way to launch an inference job is to simply run
+
+```
+./COVIDScenarioPipeline/batch/inference_job.py -c config.yml
+```
+
+This will use the contents of the config file to determine how many slots to run, how many simulations to run for each slot, and how to break those simulations up into _blocks_ of batch jobs that run sequentially. If you need to override any of those settings at the command line, you can run
+
+```
+./COVIDScenarioPipeline/batch/inference_job.py --help
+```
+
 to see the full list of command line arguments the script takes and how to set them.
 
-Inference jobs are parallelized by NPI scenarios and hospitalization rates, so if your config file defines more than one top-level scenario or more than one
-set of hospitalization parameters, the `inference_job.py` script will kick off a separate batch job for the cross product of scenarios * hospitalizations. The
-script will announce that it is launching each job and will print out the path on S3 where the final output for the job will be written. You can monitor the
-progress of the running jobs using either the [AWS Batch Dashboard](https://us-west-2.console.aws.amazon.com/batch/home?region=us-west-2#/dashboard) or with the
-`COVIDScenarioPipeline/batch/inference_job_status.py` script, which you can run from within the container to see the current status of the running array
-jobs within each of the batch job queues.
+Inference jobs are parallelized by NPI scenarios and hospitalization rates, so if your config file defines more than one top-level scenario or more than one set of hospitalization parameters, the `inference_job.py` script will kick off a separate batch job for the cross product of scenarios * hospitalizations. The script will announce that it is launching each job and will print out the path on S3 where the final output for the job will be written. You can monitor the progress of the running jobs using either the [AWS Batch Dashboard](https://us-west-2.console.aws.amazon.com/batch/home?region=us-west-2#/dashboard) or by running:
+
+```
+./COVIDScenarioPipeline/batch/inference_job_status.py
+```
+
+which will show you the running status of the jobs in each of the queues.
