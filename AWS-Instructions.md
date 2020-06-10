@@ -102,12 +102,19 @@ The previous section is only for getting a minimal set of dependencies setup on 
 need to download the Docker container that contains the more extensive set of dependencies we need for running the code in the
 `COVIDScenarioPipeline` repository. To get the development container on your staging server, please run:
 
-```sudo docker pull hopkinsidd/covidscenariopipeline:latest-dev```
+```
+sudo docker pull hopkinsidd/covidscenariopipeline:latest-dev
+```
 
 There are multiple versions of the container published on DockerHub, but `latest-dev` contains the latest-and-greatest dependencies and can support both Inference and Planning jobs. In order to launch the container and run a job, we need to make our local `COVID19_Minimal` directory visible to the container's runtime.
 For Inference jobs, we do this by running:
 
-```sudo docker run -v /home/ec2-user/COVID19_Minimal:/home/app/src -v /home/ec2-user/.ssh:/home/app/.ssh -it hopkinsidd/covidscenariopipeline:latest-dev```
+```
+sudo docker run \
+  -v /home/ec2-user/COVID19_Minimal:/home/app/src \
+  -v /home/ec2-user/.ssh:/home/app/.ssh \
+  -it hopkinsidd/covidscenariopipeline:latest-dev
+```
 
 The `-v` option to `docker run` maps a file in the host filesystem (i.e., the path on the left side of the colon) to a file in the container's
 filesystem. Here, we are mapping the `/home/ec2-user/COVID19_Minimal` directory on the staging server where we checked out our data repo to
