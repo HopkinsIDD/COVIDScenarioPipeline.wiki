@@ -129,6 +129,8 @@ Rscript COVIDScenarioPipeline/local_install.R
 
 to install the local R packages and then install the Python modules.
 
+Once this step is complete, your machine is properly provisioned to run Planning jobs using the tools you normally use (e.g., `make_makefile.R` or running `simulate.py` and `hospdeath.R` directly, depending on the situation.) Running Inference jobs requires some extra steps that are covered in the next two sections.
+
 ## Running Inference Jobs
 
 Once the container is setup from the previous step, we are ready to test out and then launch an inference job against a configuration
@@ -187,3 +189,11 @@ Inference jobs are parallelized by NPI scenarios and hospitalization rates, so i
 ```
 
 which will show you the running status of the jobs in each of the queues.
+
+## Operating Inference Jobs
+
+By default, the AWS Batch system will usually run around 50% of your desired simultaneously executable jobs concurrently for a given inference run. For example, if you are running 300 slots, Batch will generally run about 150 of those 300 tasks at a given time. If you need to force Batch to run more tasks concurrently, this section provides instructions for how to cajole Batch into running harder.
+
+You can see how many tasks are running within each of the different [Batch Compute Environments](https://us-west-2.console.aws.amazon.com/batch/home?region=us-west-2#/compute-environments) corresponding to the [Batch Job Queues](https://us-west-2.console.aws.amazon.com/batch/home?region=us-west-2#/dashboard) via the [Elastic Container Service (ECS) Dashboard](https://us-west-2.console.aws.amazon.com/ecs/home?region=us-west-2#/clusters). There is a one-to-one correspondence between Job Queues, Compute Environments, and ECS Clusters (the matching ones all end with the same numeric identifier.) You can force Batch to scale up the number of CPUs available for running tasks by selecting the radio button corresponding to the compute environment that you want to scale on the [Batch Compute Environment dashboard](https://us-west-2.console.aws.amazon.com/batch/home?region=us-west-2#/compute-environments), clicking *Edit*, increasing the Desired CPU (and possibly the Minimum CPU, see below), and clicking the *Save* button. You will be able to see new containers and tasks coming online via the ECS Dashboard after a few minutes.
+
+If you want to force new tasks to come online ASAP, you should consider increasing the *Minimum CPU* for the Compute Environment as well as the Desired CPU (the Desired CPU is not allowed to be lower than the Minimum CPU, so if you increase the Minimum you must increase the Desired as well to match it.) This will cause Batch to spin new containers up quickly and get them populated with running tasks. There are two downsides to doing this: first, it overrides the allocation algorithm that makes cost/performance tradeoff decisions in favor of spending more money in order to get more tasks running. Second, you *must* remember to update the Compute Environment towards the end of the job run to set the Minimum CPU to zero again so that the ECS cluster can spin down when the job is finished; if you do not do this, ECS will simply leave the machines up and running, wasting money without doing any actual work. (Note that you should *never* manually try to lower the value of the *Desired CPU* setting for the Compute Environment- the Batch system will throw an error if you attempt to do this.)
