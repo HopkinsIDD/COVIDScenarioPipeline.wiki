@@ -119,8 +119,8 @@ sudo docker run \
 
 The `-v` option to `docker run` maps a file in the host filesystem (i.e., the path on the left side of the colon) to a file in the container's filesystem. Here, we are mapping the `/home/ec2-user/COVID19_Minimal` directory on the staging server where we checked out our data repo to the `/home/app/src` directory in the container (by convention, we run commands inside of the container as a user named `app`.) We also map our `.ssh` directory from the host filesystem into the container so that we can interact with Github if need be using our SSH keys. Once the container is launched, we can `cd src; ls -ltr` to look around and ensure that our directory mapping was successful and we see the data and code files that we are expecting to run with.
 
-Once you are in the `src` directory, there are two final steps required to install the R packages and Python modules contained within the
-`COVIDScenarioPipeline` repository. Assuming that you created a `COVIDScenarioPipeline` directory within the data repo in the previous step,
+Once you are in the `src` directory, there are a few final steps required to install the R packages and Python modules contained within the
+`COVIDScenarioPipeline` repository. First, checkout the correct branch of `COVIDScenarioPipeline`. Then, assuming that you created a `COVIDScenarioPipeline` directory within the data repo in the previous step,
 you should be able to run:
 
 ```
