@@ -81,7 +81,7 @@ host github.com
 ```
 
 This way, the `git clone`, `git pull`, etc. operations that you run on the staging server will use your SSH key without constantly prompting
-you to login. You should now be able to clone a COVID19 data repository into your home directory on the staging server to do work against.
+you to login. Be sure to `chmod 600 ~/.ssh/config` to give the new file the correct permissions. You should now be able to clone a COVID19 data repository into your home directory on the staging server to do work against.
 For this example, I'm going to use the `COVID19_Minimal` repo as my example, so I would run:
 
 ```
