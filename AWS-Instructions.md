@@ -44,9 +44,11 @@ use a small instance type for your staging server (e.g., an `m5.xlarge` will be 
 should provision a beefy instance type (I am especially partial to the memory-and-CPU heavy `r5.24xlarge`, but given how fast the planning code
 has become, an `r5.8xlarge` should be perfectly adequate.)
 
-If you have access to the `jh-covid` account, you should use the *IDD Staging AMI* (`ami-03641dd0c8554e5d0`) to provision and launch new staging servers; it is already setup with all of the dependencies described in this section, however you will need to alter it's default network settings, iam role and security group.  You can find the AMI [here](https://us-west-2.console.aws.amazon.com/ec2/v2/home?region=us-west-2#Images:sort=imageId), select it, and press the *Launch* button to walk you through the Launch Wizard to choose your instance type and `.pem` file to provision your staging server.  When going through the Launch Wizard, be sure to select `Next: Configure Instance details` instead of `Review and Launch`.  You will need to continue selecting the option that is not `Review and Launch` until you have selected a security group.  In these screens, most of the default options are fine, but you will want to set the HPC VPC network, choose a public subnet (it will say public or private in the name), and set the iam role to EC2S3FullAccess on the first screen.  You can also name the machine by providing a `Name` tag in the tags screen.  Finally, you will need to set your security group to `dcv_usa`.  You can then finalize the machine initialization with `Review and Launch`.
+If you have access to the `jh-covid` account, you should use the *IDD Staging AMI* (`ami-03641dd0c8554e5d0`) to provision and launch new staging servers; it is already setup with all of the dependencies described in this section, however you will need to alter it's default network settings, iam role and security group.  You can find the AMI [here](https://us-west-2.console.aws.amazon.com/ec2/v2/home?region=us-west-2#Images:sort=imageId), select it, and press the *Launch* button to walk you through the Launch Wizard to choose your instance type and `.pem` file to provision your staging server.  When going through the Launch Wizard, be sure to select `Next: Configure Instance details` instead of `Review and Launch`.  You will need to continue selecting the option that is not `Review and Launch` until you have selected a security group.  In these screens, most of the default options are fine, but you will want to set the HPC VPC network, choose a public subnet (it will say public or private in the name), and set the iam role to EC2S3FullAccess on the first screen.  You can also name the machine by providing a `Name` tag in the tags screen.  Finally, you will need to set your security group to `dcv_usa` and/or `dcv_usa2`.  You can then finalize the machine initialization with `Review and Launch`.
 Once your instance is provisioned, be sure to put its IP address into the `HostName` section of the `~/.ssh/config` file on your local client so that you can connect to it from your
 client by simply typing `ssh staging` in your terminal window.
+
+If you are having connection timeout issues when trying to ssh into the AWS machine, you should check that you have SSH TCP Port 22 permissions in the `dcv_usa`/ security group.
 
 If you do *not* have access to the `jh-covid` account, you should walk through the regular EC2 Launch Wizard flow and be sure to choose the
 *Amazon Linux 2 AMI (HVM), SSD Volume Type* (`ami-0e34e7b9ca0ace12d`, the 64-bit x86 version) AMI. Once the machine is up and running and you can
@@ -123,7 +125,7 @@ you should be able to run:
 
 ```
 Rscript COVIDScenarioPipeline/local_install.R
-(cd COVIDScenarioPipeline/; python setup.py build install)
+(cd COVIDScenarioPipeline/; python setup.py install)
 ```
 
 to install the local R packages and then install the Python modules.
@@ -141,7 +143,7 @@ export CENSUS_API_KEY=<your census api key>
 cd COVIDScenarioPipeline
 git lfs pull
 cd ..
-Rscript COVIDScenarioPipelineR/scripts/build_US_setup.R -c config.yml
+Rscript COVIDScenarioPipeline/R/scripts/build_US_setup.R -c config.yml
 ```
 
 Next, I kick off a small local run of the `full_filter.R` script. This serves two purposes: first, we can verify that the configuration file
