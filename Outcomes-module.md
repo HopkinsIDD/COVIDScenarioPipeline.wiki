@@ -4,7 +4,7 @@ The Outcomes modules computes any outcomes (such as incident and current hospita
 
 ## Config 
 
-`
+```
 #outcomes:
 #  method: delayframe                   # Only fast is supported atm. Makes fast delay_table computations. Later agent-based method ?
 #  paths:
@@ -43,7 +43,7 @@ The Outcomes modules computes any outcomes (such as incident and current hospita
 # * {output_path}/model_output/{spatial_setup::setup_name}_[scenario]/[simulation ID].hosp.parquet
 
 
-`
+```
 
 
 
