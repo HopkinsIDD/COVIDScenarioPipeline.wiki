@@ -1,3 +1,5 @@
+**Need to add multiTimeReduce and hospitalization interventions**
+
 # Overview
 
 This documentation describes the new YAML configuration file options that may be used when performing inference on model runs. As compared to previous model releases, there are additions to the `seeding` and `interventions` sections, the `outcomes` section replaces the `hospitalization` section, and the `filtering`  section added to the file. 
