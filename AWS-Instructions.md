@@ -183,6 +183,12 @@ This will use the contents of the config file to determine how many slots to run
 
 to see the full list of command line arguments the script takes and how to set them.
 
+One particular type of command line argument cannot be specified in the config: arguments to resume a run from a previously submitted run.  This takes two arguments based on the previous run:
+```
+./COVIDScenarioPipeline/batch/inference_job.py --restart-from-s3-bucket=s3://idd-inference-runs/USA-20210131T170334/ --restart-from-run-id=2021.01.31.17:03:34.
+```
+Both the s3 bucket and run id are printed as part of the output for the previous submission.  We store that information on a slack channel #csp-production, and suggest other groups find similar storage.
+
 Inference jobs are parallelized by NPI scenarios and hospitalization rates, so if your config file defines more than one top-level scenario or more than one set of hospitalization parameters, the `inference_job.py` script will kick off a separate batch job for the cross product of scenarios * hospitalizations. The script will announce that it is launching each job and will print out the path on S3 where the final output for the job will be written. You can monitor the progress of the running jobs using either the [AWS Batch Dashboard](https://us-west-2.console.aws.amazon.com/batch/home?region=us-west-2#/dashboard) or by running:
 
 ```
