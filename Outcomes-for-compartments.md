@@ -1,4 +1,4 @@
-Nothing changes except how to specify the source of outcomes that comes from the seir sims. Before `incidI` was defined. Now there may be incidI for different variants.
+Nothing changes except how to specify the source of outcomes that comes from the seir sims. Before `incidI` was defined as the incidence of individuals in compartment I1 (i.e new infected). Now there may be incidI for different variants, so the source from seir file is different.
 
 Say we have a config with the compartment section of the `seir` module as:
 ```
@@ -8,12 +8,11 @@ Say we have a config with the compartment section of the `seir` module as:
     variant_type: ["var0", "var1"]
 ```
 
-and we want `incidH` from `incidI`. There are a few different ways:
+and we want `incidH` from `incidI`. There are a different ways:
 
 ## Backward compatibility (do not use, except for old configs)
 
-Using `incidI` still works. In that case the source is the incidence (new arrivals) in the meta compartment `infection_stage` and compartment `I1`. Both has to be defined to use this compatibility option
-
+Using `incidI` still works. In that case the source is the incidence (new arrivals) in the meta compartment `infection_stage` and compartment `I1`. Both has to be defined to use this compatibility option.
 
 ```
   ### the source will be the sum of the incidence of infection_stage I1, accross all other meta_compartments.
@@ -26,13 +25,13 @@ Using `incidI` still works. In that case the source is the incidence (new arriva
 ...
 ```
 
-## Filtering (example 1)
+## Filtering (simple example)
 
 This does the same thing as before: select incidence in compartments I1 (hence the source is the sum of the incidence in I1_0dose_var0, I1_0dose_var1, I1_1dose_var0 and so on...
 
 ```
   ### 2. Same thing as before but using the new syntax 
-    incidH_from_all_implicit:
+    incidH:
         source: 
           incidence:
             infection_stage: "I1"
@@ -47,6 +46,7 @@ this also works: it filters every dose and every variant, but just I1. Here we c
             infection_stage: "I1"
             vaccination_stage: ["0dose", "1dose", "2dose"]
             variant_type: ["var0", "var1"]
+...
 ```
 
 ## Full thing
@@ -113,5 +113,10 @@ Here we have an example were the probabilities from each dose are not the same n
         sum: ['incidH_2dose', 'incidH_1dose', 'incidH_0dose']
       incidH_curr:                                              
         sum: ['incidH_2dose_curr', 'incidH_1dose_curr', 'incidH_0dose_curr']
+...
 ```
  after this, something like `incidICU` can be configured with source any of the defined compartments (from all hosp: use `incidH`but from only unvaccinated use `incidH_0dose`
+
+## Things to know for using the files
+`p_comp` does not exist anymore in the hosp files. ==> removing the sum across p_comp in R should do the trick if it was not using the different dosage.
+`incidI` does not exist anymore in hosp files (except when using the backward compatibility way, where it is re-created). If you'd want that it has to be created as an outcome with probability 1 (and can be defined for all variants or only some).
