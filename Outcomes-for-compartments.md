@@ -115,7 +115,9 @@ Here we have an example were the probabilities from each dose are not the same n
         sum: ['incidH_2dose_curr', 'incidH_1dose_curr', 'incidH_0dose_curr']
 ...
 ```
- after this, something like `incidICU` can be configured with source any of the defined compartments (from all hosp: use `incidH`but from only unvaccinated use `incidH_0dose`
+ after this, something like `incidICU` can be configured with source any of the defined compartments (from all hosp: use `incidH`but from only unvaccinated use `incidH_0dose`).
+
+Everything else work as before (e.g NPIs, ...)
 
 ## Things to know for using the files
 1. `p_comp` does not exist anymore in the hosp files. ==> removing the sum across p_comp in R should do the trick if it was not using the different dosage.
