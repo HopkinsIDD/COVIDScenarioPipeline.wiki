@@ -15,7 +15,6 @@ and we want `incidH` from `incidI`. There are a different ways:
 Using `incidI` still works. In that case the source is the incidence (new arrivals) in the meta compartment `infection_stage` and compartment `I1`. Both has to be defined to use this compatibility option.
 
 ```
-  ### the source will be the sum of the incidence of infection_stage I1, accross all other meta_compartments.
     incidH:
         source: incidI
         probability:
@@ -27,10 +26,9 @@ Using `incidI` still works. In that case the source is the incidence (new arriva
 
 ## Filtering (simple example)
 
-This does the same thing as before: select incidence in compartments I1 (hence the source is the sum of the incidence in I1_0dose_var0, I1_0dose_var1, I1_1dose_var0 and so on...
+This does the same thing as before: select incidence in compartments `I1` (hence the source is the sum of the incidence in `I1_0dose_var0`, `I1_0dose_var1`, `I1_1dose_var0` and so on...
 
 ```
-  ### 2. Same thing as before but using the new syntax 
     incidH:
         source: 
           incidence:
@@ -39,7 +37,6 @@ This does the same thing as before: select incidence in compartments I1 (hence t
 ```
 this also works: it filters every dose and every variant, but just I1. Here we could e.g just filter for unvaccinated and 1 dose-
 ```
-    ### 3. Same thing as before but using the new syntax, but explicitely.
       incidH:                              
         source: 
           incidence:
@@ -53,8 +50,6 @@ this also works: it filters every dose and every variant, but just I1. Here we c
 Here we have an example were the probabilities from each dose are not the same necessarily, but we want still to have an `incidH` with all hospitalisations for the report and as a source for later outcomes such as incidICU
 
 ```
-  ### 3 different incidH for each dose, and then a sum that combine them together. Here it's possible 
-  ### to have different NPIs and probabilities for e.g different doses.
       incidH_0dose:
         source: 
           incidence:
