@@ -118,5 +118,8 @@ Here we have an example were the probabilities from each dose are not the same n
  after this, something like `incidICU` can be configured with source any of the defined compartments (from all hosp: use `incidH`but from only unvaccinated use `incidH_0dose`
 
 ## Things to know for using the files
-`p_comp` does not exist anymore in the hosp files. ==> removing the sum across p_comp in R should do the trick if it was not using the different dosage.
-`incidI` does not exist anymore in hosp files (except when using the backward compatibility way, where it is re-created). If you'd want that it has to be created as an outcome with probability 1 (and can be defined for all variants or only some).
+1. `p_comp` does not exist anymore in the hosp files. ==> removing the sum across p_comp in R should do the trick if it was not using the different dosage.
+
+2. `incidI` does not exist anymore in hosp files (except when using the backward compatibility way, where it is re-created). If you'd want that it has to be created as an outcome with probability 1 (and can be defined for all variants or only some).
+
+3. when using relative probabilities (with `param_from_file`) the `source` column is not necessary anymore.
